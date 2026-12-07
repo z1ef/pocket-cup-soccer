@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Cup Soccer — Crimson Foxes vs Azure Wolves</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #06121f; height: 100%; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eaf2ff;
+  }
+  h1 { font-size: 20px; margin: 0 0 8px; letter-spacing: 0.04em; }
+  h1 span.fox { color: #ff5a5a; }
+  h1 span.wolf { color: #4fc3ff; }
+  #game {
+    width: min(1280px, 96vw);
+    height: auto;
+    aspect-ratio: 1280 / 800;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+    background: #123;
+  }
+  #status { margin-top: 10px; font-size: 14px; color: #9db8d6; min-height: 1.2em; }
+  #help { font-size: 13px; color: #7d96b2; margin-top: 4px; }
+  #help b { color: #cfe3ff; }
+  /* Screenshot mode (?shot=...): just the canvas, exactly 1280x800. */
+  body.shot-mode { justify-content: flex-start; }
+  body.shot-mode h1, body.shot-mode #status, body.shot-mode #help { display: none; }
+  body.shot-mode #game { width: 1280px; height: 800px; border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+  <h1>POCKET CUP SOCCER — <span class="fox">Crimson Foxes</span> vs <span class="wolf">Azure Wolves</span></h1>
+  <canvas id="game" width="1280" height="800" role="img" aria-label="Pocket Cup Soccer match"></canvas>
+  <div id="status" aria-live="polite">Watch the attract match — press Enter or click to kick off.</div>
+  <div id="help"><b>WASD / arrows</b> move &nbsp;·&nbsp; <b>Space / click</b> pass &nbsp;·&nbsp; hold <b>K</b> to charge a shot, release to shoot &nbsp;·&nbsp; <b>X</b> lunge tackle &nbsp;·&nbsp; <b>Shift</b> sprint &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>R</b> restart</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
